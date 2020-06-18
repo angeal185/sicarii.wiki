@@ -116,4 +116,4 @@ extra engines can be manually added the following way:
 * clone one of the template files and rename it
 * edit the cloned file to accept your template engine
 * add the template engine to `config.template_engine.engines` using the same cloned files name
-* duplicate `config.template_engine.default`, rename it and enable it.
+* duplicate `config.template_engine.default`, rename it, add your settings and enable it.
