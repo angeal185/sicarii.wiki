@@ -1,0 +1,443 @@
+## app
+
+the app object exists as a bridge between worker/master.
+
+
+* app must be accessible outside of the worker/master scope
+* all methods within app are available to the master and worker threads
+* app contains a list of helper functions that might otherwise require dependencies
+
+
+#### app.config
+
+app.config gives you access to your current configuration vars throughout your app.
+
+```js
+
+console.log(app.config.port)
+
+```
+
+#### app.set()
+
+app.set() will set environmental variables available to the scope in which they are called
+
+```js
+/**
+ *  app.setEnv(key, val)
+ *  @param {string} key //  
+ *  @param {string|object|number|buffer} val
+ **/
+
+ app.set('key', 'val');
+
+console.log(app.env('key'));
+// val
+
+console.log(process.env.key);
+//val
+```
+
+#### app.env()
+
+app.env() will get environmental variables available from the scope in which they are called
+
+```js
+/**
+ *  app.env(key)
+ *  @param {string} key
+ **/
+
+ app.set('key', 'val');
+
+console.log(app.env('key'));
+// val
+
+```
+
+#### app.uuid
+
+app.config generates a random uuidv4
+
+```js
+
+console.log(app.uuid())
+// 4370139d-653c-49eb-933e-a714eec14f69
+
+```
+
+#### app.fetch()
+the app.fetch method will perform a secure http2 client request to any local or external address.
+
+* app.fetch uses your apps ssl certificate/s to create a secue connection
+
+app.fetch uses body parser to automatically parse responses for the following content-types:
+
+* `application/json` ~ response.json | data as parsed json object/array
+* `multipart/form-data` ~ response.text | data as string
+* `application/x-www-form-urlencoded`  ~ response.text | data as string
+
+all content-types are available as:
+
+* `*` ~ response.text | data as string
+* `*` ~ response.buffer | data as buffer
+
+
+```js
+
+/**
+ *  app.fetch(obj, callback, timeout)
+ *  @param {object} obj // cookie name
+ *  @param {object} callback // function(err,response)
+    @param {number} timeout // milliseconds ~ optionally overrides config.fetch.tomeout
+ **/
+
+/* simple json get example */
+
+let head = {
+  'url': 'https://example_get_url.com', //dest url
+  ':method': 'GET', // fetch method
+  ':path': '/example/path', // fetch path
+  'Content-Type': 'application/json'
+  // your other headers ...
+}
+
+let timeout = 5000 // optional
+
+app.fetch(head, function(err,response){
+  if(err){return console.error(err)}
+
+  console.log(response.headers) // response headers object
+  console.log(response.json) // response as json ~ if available
+  console.log(response.buffer) // response as buffer
+  console.log(response.text) // response as text
+  console.log(response.statusText) // ok/not ok
+
+},timeout)
+
+/* simple post example */
+
+let data = JSON.stringify({test: 'body'});
+
+let head = {
+  'url': 'https://example_post_url.com', //dest url
+  ':method': 'POST', // fetch method
+  ':path': '/example/path' // fetch path
+  'body':  data// fetch body for accepted methods
+  "Content-Type": "application/json"
+  // ...
+}
+
+app.fetch(head, function(err,res){
+  if(err){return console.error(err)}
+  console.log(res.headers) // response headers object
+  console.log(res.json) // response as json ~ if available
+  console.log(res.buffer) // response as buffer
+  console.log(res.text) // response as text
+  console.log(res.statusText) // ok/not ok
+})
+
+```
+
+#### app.etag()
+
+refer to `stream` for a more detailed explanation.
+
+app.etag can be used to manually create a hashed etag from data that you may use in a stream.
+
+the following digests are supported:
+
+insecure
+* `md5`, `md5-sha1`, `ripemd160`, `rmd160`, `sha1`
+
+secure
+* `sha224`, `sha256`, `sha384`, `sha512`, `sha512-224`, `sha512-256`, `whirlpool`
+
+excessive
+* `sha3-224`, `sha3-256`, `sha3-384`,`sha3-512`, `blake2b512`, `blake2s256`, `shake128`,`shake256`
+
+
+```js
+/**
+ *  app.etag(digest, data, encode)
+ *  @param {string} digest // hash digest
+ *  @param {string} data // data to be hashed
+ *  @param {string} encode // base64/hex
+ **/
+
+router.get('/etagdemo', function(stream, headers, flags){
+
+  // manual app.etag
+  let etag = app.etag('sha3-512', 'test string', 'base64');
+  stream.headers['Etag'] = etag
+
+});
+
+```
+
+#### app.digest()
+
+app.digest can be used to manually create a digest from data for the Digest header.
+
+the following prefixes are recommended:
+
+* `sha-224`, `sha-256`, `sha-384`, `sha-512`
+
+the following digests are supported recommended:
+
+* `sha224`, `sha256`, `sha384`, `sha512`
+
+those are the current recommended standards.
+you can use any equivalents from the above mentioned in `app.etag` if you want to implement your own standard.
+
+```js
+/**
+ *  app.digest(prefix, encode, data, digest)
+ *  @param {string} prefix // valid http digest header prefix e.g. sha-256/sha-512
+ *  @param {string} digest // valid nodejs digest hash digest
+ *  @param {string} data // data to be hashed
+ *  @param {string} encode // base64/hex
+ **/
+
+router.get('/digestdemo', function(stream, headers, flags){
+
+  stream.addHeader('Digest', app.digest('sha-512', 'sha512', 'test digest', 'base64'));
+
+});
+
+```
+
+
+#### app.cookie_encode()
+
+refer to `stream` for a more detailed explanation.
+
+app.cookie_encode can be used to manually create cookies
+
+```js
+
+/**
+ *  app.cookie(key, val, settings)
+ *  @param {string} key // cookie name
+ *  @param {string} val // cookie value
+ *  @param {object} settings // cookie settings
+ **/
+
+router.get('/', function(stream, headers, flags){
+
+  // manual create cookie and add to outbouheaders
+  let new_cookie = app.cookie_encode('name', 'value',{
+    Domain: 'localhost',
+    Path: '/',
+    Expires: Date.now(),
+    MaxAge: 9999,
+    HttpOnly: true,
+    SameSite: 'Lax',
+    Secure: true,
+    Priority: 'High'
+  })
+  // add cookie to headers
+  stream.headers['Set-Cookie'] =  new_cookie;
+
+  // send headers & send json response
+  stream.json({msg: 'cookie created'});
+
+})
+```
+
+#### app.cookie_decode()
+
+refer to `stream` for a more detailed explanation.
+
+app.cookie_decode can be used to create a deserialized cookies object
+
+```js
+
+/**
+ *  app.cookie_decode(key, val, settings)
+ *  @param {string} settings // cookie header
+ **/
+
+
+router.get('/', function(stream, headers, flags){
+
+  // manual return cookies object
+  console.log(app.cookie_decode(headers.get('cookie')))
+
+});
+
+```
+
+#### app.blacklist()
+
+refer to blacklist
+
+app.blacklist can be used add ip addresses to your blacklist
+
+* this action controlled by `sync`
+* this action will trigger an update of the blacklist cache for all worker threads
+* no server restart is required.
+
+
+```js
+
+/**
+ *  app.blicklist(ip)
+ *  @param {string|array} ip // ip address/addresses to add to blacklist
+ **/
+
+router.get('/', function(stream, headers, flags){
+
+  app.blacklist(stream.ip)
+
+  // or add multiple in Array
+
+  app.blacklist([stream.ip])
+
+});
+
+```
+
+#### app.whitelist()
+
+refer to whitelist
+
+app.whitelist can be used add ip address to your whitelist
+
+* this action controlled by `sync`
+* this action will trigger an update of the whitelist cache for all worker threads
+* no server restart is required.
+
+
+```js
+
+/**
+ *  app.whitelist(ip)
+ *  @param {string|array} ip // ip address or array of address to add to whitelist
+ **/
+
+router.get('/', function(stream, headers, flags){
+
+  app.whitelist(stream.ip);
+
+  //or multiple in array
+
+  app.whitelist([stream.ip]);
+
+});
+
+```
+
+#### app.gzip
+
+refer to `compression` for a more detailed explanation.
+
+gzip compression can be used anywhere via the app.gzip method:
+
+```js
+/**
+ *  @app.gzip(data, method, options, callback)
+ *
+ *  @param {Buffer/TypedArray/DataView/ArrayBuffer/string} data
+ *  @param {boolean} method ~ true = compress | false = decompress
+ *  @param {object} options ~ optional | fallback to config.compression.gzip.settings
+ *  @param {function} callback ~ function(err,res) | optional | no callback for sync
+ **/
+
+let str = 'test'
+//gzipSync
+str = app.gzip(str, true);
+
+//gunzipSync
+str = app.gzip(str, false);
+
+console.log(str.toString())
+// test
+
+//gzip
+app.gzip(str, true, function(err,res){
+
+  //gunzip
+  app.gzip(res, false, function(err,str){
+    console.log(str.toString())
+    // test
+  })
+})
+```
+
+#### app.brotli
+
+refer to `compression` for a more detailed explanation.
+
+brotli compression can be used anywhere via the app.brotli method:
+
+```js
+
+/**
+ *  @app.brotli(data, method, options, callback)
+ *
+ *  @param {Buffer/TypedArray/DataView/ArrayBuffer/string} data
+ *  @param {boolean} method ~ true = compress | false = decompress
+ *  @param {object} options ~ optional | fallback to config.compression.brotli.settings
+ *  @param {function} callback ~ function(err,res) | optional | no callback for sync
+ **/
+
+let str = 'test'
+//brotliCompressSync
+str = app.brotli(str, true);
+
+//brotliDecompressSync
+str = app.brotli(str, false);
+
+console.log(str.toString())
+// test
+
+//brotliCompress
+app.brotli(str, true, function(err,res){
+
+  //brotliDecompress
+  app.brotli(res, false, function(err,str){
+    console.log(str.toString())
+    // test
+  })
+})
+```
+
+#### app.deflate
+
+refer to `compression` for a more detailed explanation.
+
+deflate compression can be used anywhere via the app.deflate method:
+
+```js
+
+/**
+ *  @app.deflate(data, method, options, callback)
+ *
+ *  @param {Buffer/TypedArray/DataView/ArrayBuffer/string} data
+ *  @param {boolean} method ~ true = compress | false = decompress
+ *  @param {object} options ~ optional | fallback to config.compression.deflate.settings
+ *  @param {function} callback ~ function(err,res) | optional | no callback for sync
+ **/
+
+let str = 'test'
+//deflateSync
+str = app.deflate(str, true);
+
+//inflateSync
+str = app.deflate(str, false);
+
+console.log(str.toString())
+// test
+
+//deflate
+app.deflate(str, true, function(err,res){
+
+  //inflate
+  app.deflate(res, false, function(err,str){
+    console.log(str.toString())
+    // test
+  })
+})
+
+```
