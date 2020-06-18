@@ -1,0 +1,106 @@
+## template engines
+
+sicarii has the ability to render, cache and compress templates engine templates.
+refer to `stream.render` for further details
+
+* template engines can be configured at `config.template_engine`
+* templates are rendered with `stream.render`
+* templates use settings from `config.render`
+
+sicarii currently supports the following engines:
+
+#### default
+
+ * default engine, renders html files with javascript template literals included
+ * the default engine is ideal for single page apps or when you do not require extra features
+ * the default engine does not require any additional installations
+ * the default engine does use any unsafe/regex functions
+
+
+ ```js
+
+ router.get('/', function(stream, headers, flags){
+
+   // send default headers and render index.html
+   stream.render('index.html', {title: 'basic'})
+
+ });
+
+ ```
+
+ index.html
+ ```html
+ <title>${title}</title>
+
+ ```
+
+#### nunjucks
+
+* usage of nunjucks requires nunjucks to be pre installed
+* do not set nunjucks to cache templates as this will be done by sicarii
+* refer to nunjucks documentation for further details
+
+```js
+
+router.get('/', function(stream, headers, flags){
+
+  // send default headers and render index.njk
+  stream.render('index.njk', {title: 'basic'})
+
+});
+
+```
+
+index.njk
+```html
+<title>{{title}}</title>
+
+```
+
+#### ejs
+
+ * usage of ejs requires ejs to be pre installed
+ * do not set ejs to cache templates as this will be done by sicarii
+ * refer to ejs documentation for further details
+
+```js
+
+router.get('/', function(stream, headers, flags){
+
+ // send default headers and render index.ejs
+ stream.render('index.ejs', {title: 'basic'})
+
+});
+
+```
+
+index.ejs
+```html
+<title><%= title %></title>
+
+```
+
+#### pug
+
+ * usage of pug requires pug to be pre installed
+ * do not set pug to cache templates as this will be done by sicarii
+ * refer to pug documentation for further details
+
+ ```js
+
+ router.get('/', function(stream, headers, flags){
+
+    // send default headers and render index.pug
+   stream.render('index.pug', {title: 'basic'})
+
+ });
+
+ ```
+
+ index.pug
+ ```pug
+ html
+      head
+          title #{title}
+
+ ```
