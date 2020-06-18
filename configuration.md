@@ -1,0 +1,296 @@
+## configuration
+
+the configuration file at `./config/config.json` is an essential part of sicarii.
+you should tweak it to your own requirements in order to maximize performance and security.
+
+```js
+//defaults
+
+{
+  "port": "8080", // server port
+  "origin": "https://localhost", // server origin
+  "verbose": true, // show log to console
+  "proxy": false, //  x-forwarded-for as ip address
+  "cluster": {
+    "workers": 2 // worker count
+  },
+  "sync": {
+    "respawn": true // auto-respawn dead workers
+  },
+  "session": {
+    "maxage": 1000000, //maxage of sessions in ms
+    "secret": "" //optional session secret
+  },
+  "cache": {
+    "url":"https://localhost:5000", // cache server url
+    "timeout": 5000, //cache response timeout ms
+    "proxy": false, // x-forwarded-for as ip address
+    "authtoken": { //cache auth-token header
+      "enabled": false,
+      "header": "X-Authtoken",
+      "token": "12345"
+    },
+    "whitelist": { //cache server ip whitelist
+      "enabled": true,
+      "ip": ["::ffff:127.0.0.1"] //cache whitelisted ip addersses
+    },
+    "server": {
+      //cache server config ~ accepts all nodejs http2 server settings
+      "rejectUnauthorized": false
+    },
+    "headers": {
+      //cache server outbound headers
+    }
+  },
+  "cookie_parser": {
+    "enabled": true, //enable cookie parser
+    "auto_parse": true //enable auto cookie parse
+  },
+  "stream": {
+    "param_limit": 1000,
+    "body_limit": 5000,
+    "methods": [ // allowed http  methods
+      "get",
+      "post",
+      "connect",
+      "put",
+      "delete",
+      "head"
+    ],
+    "querystring": true, // enable stream.qs
+    "method_body": ["post", "delete", "patch", "put"], // methods return body
+    "method_query": ["get","connect", "head", "options", "trace"],// methods return query params
+    "content_types": [ // accepted body content-types
+      "application/json",
+      "text/plain",
+      "multipart/form-data",
+      "application/x-www-form-urlencoded"
+    ]
+  },
+  "blacklist": { //enable server ip blacklist
+    "enabled": false,
+    "msg": "your ip has been blacklisted, have a nice day" // unauth msg
+  },
+  "whitelist": { //enable server ip whitelist
+    "enabled": false,
+    "msg": "Unauthorized" // unauth msg
+  },
+  "authtoken": {  //enable auth token header
+    "enabled": false,
+    "header": "X-Authtoken",
+    "token": "xxxxxx",
+    "msg": "server offline" // unauth msg
+  },
+  "server": {
+    // accepts all http2 nodejs server options
+  },
+  "ssl": {
+    "cert": "/cert/localhost.cert", // key/cert/pfx/ca as string path to file
+    "key": "/cert/localhost.key"
+  },
+  "store": { // sicarri mem-cache
+    "cache": {
+      "enabled": false,
+      "maxage": 10000
+    }
+  },
+  "uploads": {
+    "enabled": true,
+    "path": "/uploads", // uploads dir, relative to cwd()
+    "recursive": true, //enable recursive folder creation
+    "gzip": true, // compress file using gzip
+    "brotli": false, // compress file using brotli
+    "deflate": false, // compress file using deflate
+    "mimetypes": {
+      // accepted mimetypes
+    },
+    "max_filename": 30, // max filename length
+    "max_filesize": 50000 // max upload content length
+  },
+  "static": {
+    "path": "/static", // default static file path
+    "blocked": [],
+    "etag": { // etag header
+      "enabled": true, // use etags on rendered files
+      "digest": "sha3-256", //etag digest hash ~ crypto.getHashes();
+      "encode": "base64" //etag digest encoding hex/base64
+    },
+    "cache": { // static file server cache
+      "enabled": true, // enable cache on static file server
+      "maxage": 1000000 // cached items maxAge
+    },
+    "headers": {} // default headers for static file server
+  },
+  "render": { // render/tempate engine defaults
+    "path": "/render",
+    "blocked": [],
+    "etag": { // etag header
+      "enabled": true, // use etags on rendered files
+      "digest": "sha3-256", //etag digest hash ~ crypto.getHashes();
+      "encode": "base64" //etag digest encoding hex/base64
+    },
+    "cache": { // rendered files cache
+      "enabled": true, // enable cache on rendered files
+      "maxage": 1000000 // cached items maxAge
+    },
+    "headers": { // default headers for rendered files
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Server": "Nodejs",
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET",
+      "X-DNS-Prefetch-Control": "on",
+      "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "1",
+      "TK": "N"
+    }
+  },
+  "compression": {
+    "gzip": { // gzip compression
+      "enabled": true,
+      "prezipped": false, // use pre-compressed files
+      "ext": ".gz", // compressed file extention
+      "setting": {} // accepts all nodejs gzip compression settings
+    },
+    "brotli": { // brotli compression
+      "enabled": false,
+      "prezipped": false, // use pre-compressed files
+      "ext": ".br", // compressed file extention
+      "setting": {} // accepts all nodejs brotli compression settings
+    },
+    "deflate": { // deflate compression
+      "enabled": false,
+      "prezipped": false, // use pre-compressed files
+      "ext": ".dfl", // compressed file extention
+      "setting": {} // accepts all nodejs deflate compression settings
+    }
+  },
+  "cors": { // default stream.cors fallback
+    "origin": '',        // string  | Access-Control-Allow-Origin
+    "methods": '',       // string  | Access-Control-Allow-Methods
+    "allow_headers": '', // string  | Access-Control-Allow-Headers
+    "expose_headers": '',// string  | Access-Control-Expose-Headers
+    "credentials": true, // boolean | Access-Control-Allow-Credentials
+    "maxage": 9999       // number  | Access-Control-Max-Age
+  },
+  "csp": { // content security policy object
+    "default": "default-src 'self'"
+  },
+  "feature_policy": { // feature policy object
+    "default": "microphone 'none'; geolocation 'none'"
+  },
+  "logs": {
+    "path": "/logs", //path to log dir
+    "separator": "|", // log separator
+    "logs":["error", "history","ip"],
+    "cron": 86400000, // logs cronjob interval
+    "console_error": false, //log to console log-related errors
+    "compression": "gzip", // backup compression ~ gzip/deflate/brotli
+    "encodeURIComponent": false, // encode log entries
+    "error": {
+      "enabled": true, // enable auto error logs
+      "max_size": 5000, // log max file size
+      "base_name": "error", //log file base name
+      "ext": ".txt" //log file base extension
+    },
+    "history": {
+      "enabled": true, // enable auto history logs
+      "max_size": 5000, // log max file size
+      "base_name": "history", //log file base name
+      "ext": ".txt" //log file base extension
+    },
+    "ip": {
+      "enabled": true, // enable ip logging
+      "max_size": 5000, // log max file size
+      "base_name": "ip", //log file base name
+      "ext": ".txt" //log file base extension
+      "log_time": true, // add timestamp to log
+      "log_path": true // add path to log
+    }
+  },
+  "template_engine": {
+    "engines": ["basic", "nunjucks", "pug"], //render template engines
+    "basic": { // default template engine
+      "enabled": true, //enable/disable template engine
+      "settings": {}
+    },
+    "nunjucks": {
+      "enabled": false,
+      "settings": {
+        "autoescape": true,
+        "noCache": true, // do not use
+        "throwOnUndefined": false,
+        "trimBlocks": false,
+        "lstripBlocks": false
+      }
+    },
+    "ejs": {
+      "enabled": true,
+      "settings": {
+      }
+    },
+    "pug": {
+      "enabled": false,
+      "settings": {
+        "pretty": false,
+        "filters": {},
+        "cache": false // do not use
+      }
+    }
+  },
+  "mimetypes": {
+    // a list of all your allowed mimetypes
+  },
+  "crypt": {
+    "jwt":{
+      "secret": "secret", // jwt secret for hmac
+      "digest": "sha256", // jwt digest for hmac
+      "encode": "base64", // jwt encoding
+      "separator": ":", // jwt token separator
+      "header": { // jwt header
+        "typ": "JWT",
+        "alg": "HS256"
+      },
+      "claims": {
+        "iss": "token issuer", // optional jwt issuer
+        "sub": "token subject", // optional jwt subject
+        "aud": "token audience", // optional jwt audience
+        "exp": 5000000, // mandatory ms till expires
+        "nbf": 0 // optional ms till valid
+      }
+    },
+    "hmac": {
+      "secret": "secret",  // hmac secret
+      "digest": "sha3-512", // hmac hash function
+      "encode": "hex" // output encode
+    },
+    "pbkdf2": {
+      "digest": "sha3-512", // hash function
+      "encode": "hex", // output encode
+      "iterations": 50000 // kdf iterations
+    },
+    "scrypt": {
+      "encode": "hex", // output encode
+      "cost": 16384, // scrypt cost
+      "blockSize":8, // scrypt cost
+      "parallelization": 1 // scrypt parallelization
+    },
+    "encryption": {
+      "secret": "", // encrypt/decrypt ~ app secret
+      "secret_len": 32, // correct key length
+      "iterations": 60000, // iterations to be used in keygen
+      "digest": "sha3-512", // digest to be used in keygen
+      "settings": { // THESE SETTINGS MUST BE VALID
+        "cipher": "aes", // encrypt/decrypt cipher
+        "bit_len": "256", // encrypt/decrypt bit
+        "iv_len": 32, // encrypt/decrypt iv length
+        "tag_len": 16, // encrypt/decrypt auth-tag length
+        "encode": "hex", // encrypt/decrypt/keygen encoding
+        "mode": "gcm" // encrypt/decrypt mode
+      }
+    }
+  }
+}
+
+```
