@@ -1,1 +1,1 @@
-Welcome to the sicarii wiki!
+SICARII WIKI
