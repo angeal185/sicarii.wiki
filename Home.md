@@ -1,6 +1,6 @@
-SICARII WIKI
+#SICARII WIKI
 
-# Index
+#### Index
 
 - [Installation](https://github.com/angeal185/sicarii/wiki/installation)
 - [About](https://github.com/angeal185/sicarii/wiki/about)
