@@ -1,4 +1,5 @@
-## logs
+# Logs
+
 sicarii has its own built in extendable logging system
 
 * `config.logs.path` is the logs file dir relative to cwd()
