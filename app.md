@@ -1,4 +1,4 @@
-## app
+# App
 
 the app object exists as a bridge between worker/master.
 
@@ -169,7 +169,7 @@ router.get('/etagdemo', function(stream, headers, flags){
 
   // manual app.etag
   let etag = app.etag('sha3-512', 'test string', 'base64');
-  stream.headers['Etag'] = etag
+  stream.addHeader('Etag', etag)
 
 });
 
@@ -237,7 +237,7 @@ router.get('/', function(stream, headers, flags){
     Priority: 'High'
   })
   // add cookie to headers
-  stream.headers['Set-Cookie'] =  new_cookie;
+  stream.addHeader('Set-Cookie', new_cookie);
 
   // send headers & send json response
   stream.json({msg: 'cookie created'});
