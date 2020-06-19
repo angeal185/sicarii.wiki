@@ -13,6 +13,7 @@ you MUST tweak it to your own requirements in order to maximize performance and 
   "origin": "https://localhost", // server origin
   "verbose": true, // show log to console
   "proxy": false, //  x-forwarded-for as ip address
+  "pre_cache": "/config/pre_cache", // path to pre_cache.json
   "cluster": {
     "workers": 2 // worker count
   },
