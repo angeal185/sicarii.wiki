@@ -1,4 +1,4 @@
-## crypt
+# Crypt
 
 sicarii has its own built in crypto utilities
 
