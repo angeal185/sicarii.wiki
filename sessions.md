@@ -3,13 +3,14 @@
 sicarii has its own built in easily extendable and multi-thread compatible in-memory session store.
 
 * the same sessions are shared over all worker-threads.
-* sessions in built into the Cache object
+* sessions is built into the Cache object
 * sessions supports auth-token and ip authentication for local or remote access.
 * sessions can be hosted locally or remotely.
 * sessions is initiated with Cache.
 * a current timestamp is added to every new session object automatically
 * sessions are accessed via the `app` object
 * sessions are available to the master and worker scopes
+* session items must have an unique id
 
 
 #### session api
