@@ -1,4 +1,5 @@
 # Sessions
+- [Back to index](#documentation)
 
 sicarii has its own built in easily extendable and multi-thread compatible in-memory session store.
 
@@ -14,6 +15,8 @@ sicarii has its own built in easily extendable and multi-thread compatible in-me
 
 
 #### session api
+
+* the session api is similar to the store api, with a few exclusions
 
 ```js
 
@@ -124,13 +127,13 @@ app.session('lt', {age: 4}, function(err,res){
   console.log(res.data)
 });
 
-// return filterd sessions by values greater than or equal to
+// return filtered sessions by values greater than or equal to
 app.session('gte', {age: 4}, function(err,res){
   if(err){return console.error(err)}
   console.log(res.data)
 });
 
-// return filtered sessions by values less than or equal to
+// return filterd sessions by values less than or equal to
 app.session('lte', {age: 4}, function(err,res){
   if(err){return console.error(err)}
   console.log(res.data)
@@ -162,7 +165,7 @@ if(cluster.isMaster) {
   const { sync, Cache } = require('sicarii/master');
 
 
-  // Cache.session_[YOUR METHOD NAME]
+  // Cache.store_[YOUR METHOD NAME]
 
   // create function to reset sessions
   Cache.prototype.store_reset = function(collection, obj){
@@ -170,11 +173,6 @@ if(cluster.isMaster) {
     return { success: true, msg: 'sessions reset' }
   }
 
-  // create function to bulk import sessions
-  Cache.prototype.store_import = function(collection, arr){
-    this[collection] = arr;
-    return { success: true, msg: 'sessions imported' }
-  }
 
   // start app
   sync.init().respawn().listen(/* optional callback*/);
@@ -184,16 +182,6 @@ if(cluster.isMaster) {
     if(err){return console.error(err)}
     console.log(res)
     // { success: true, msg: 'sessions reset' }
-  })
-
-
-  let arr = [{id: 1,key: 'val'},{id: 2,key: 'val2'}];
-
-  // bulk import sessions
-  app.session('import', arr, function(err,res){
-    if(err){return console.error(err)}
-    console.log(res)
-    //{ success: true, msg: 'sessions imported' }
   })
 
 }
