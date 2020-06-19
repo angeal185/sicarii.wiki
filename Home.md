@@ -21,6 +21,7 @@
 - [ip whitelist](https://github.com/angeal185/sicarii/wiki/ip-whitelist)
 - [auth-token](https://github.com/angeal185/sicarii/wiki/auth-token)
 - [cache](https://github.com/angeal185/sicarii/wiki/cache)
+- [store](https://github.com/angeal185/sicarii/wiki/store)
 - [sessions](https://github.com/angeal185/sicarii/wiki/sessions)
 - [compression](https://github.com/angeal185/sicarii/wiki/compression)
 - [static file server](https://github.com/angeal185/sicarii/wiki/static-file-server)
