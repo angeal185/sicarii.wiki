@@ -1,4 +1,4 @@
-## auth-token
+# Auth-token
 
 sicarii has its own built in header auth-token authentication for both master and worker servers
 
