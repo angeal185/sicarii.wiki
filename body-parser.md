@@ -1,4 +1,4 @@
-## body parser
+# Body parser
 
 sicarii has its own built in body parser for the following content types:
 
