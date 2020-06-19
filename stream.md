@@ -1,4 +1,4 @@
-## stream
+# Stream
 
 accepts all nodejs methods and the following:
 
@@ -235,7 +235,7 @@ router.get('/', function(stream, headers, flags){
   console.log(stream.headers)
 
   // add outbound header
-  stream.headers['Content-Type'] = 'text/plain';
+  stream.addHeader('Content-Type', 'text/plain');
 
   stream.respond(stream.headers);
   stream.end('headers sent')
@@ -260,6 +260,7 @@ router.get('/', function(stream, headers, flags){
 
   // add outbound header
   stream.addHeader('Content-Type','text/plain');
+  //stream.headers['Content-Type'] = 'text/plain';
 
   stream.respond(stream.headers);
   stream.end('headers sent')
