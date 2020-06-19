@@ -1,4 +1,4 @@
-## ip whitelist
+# Ip whitelist
 
 sicarii has its own built in ip whitelist for both master and worker servers
 
