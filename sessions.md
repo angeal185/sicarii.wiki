@@ -1,5 +1,4 @@
 # Sessions
-- [Back to index](#documentation)
 
 sicarii has its own built in easily extendable and multi-thread compatible in-memory session store.
 
