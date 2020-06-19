@@ -1,4 +1,4 @@
-## template engines
+# Template engines
 
 sicarii has the ability to render, cache and compress templates engine templates.
 refer to `stream.render` for further details
