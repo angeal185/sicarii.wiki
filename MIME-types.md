@@ -1,4 +1,4 @@
-## MIME types
+# MIME types
 
 sicarii uses a strict MIME type policy
 
