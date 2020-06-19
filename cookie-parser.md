@@ -1,4 +1,5 @@
-## cookie parser
+# Cookie parser
+
 sicarii has its own built in cookie parser.
 * the cookie parser can be enabled/disabled at `config.cookie_parser.enabled`
 * with `config.cookie_parser.auto_parse` enabled, inbound cookies will automatically be parsed to json.
@@ -43,7 +44,7 @@ router.get('/', function(stream, headers, flags){
     Priority: 'High'
   })
   // only required for manual add
-  stream.headers['Set-Cookie'] =  new_cookie;
+  stream.addHeader('Set-Cookie',  new_cookie);
 
   // send headers & send json response
   stream.json({msg: 'cookies created'});
