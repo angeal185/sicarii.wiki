@@ -1,7 +1,10 @@
 # Configuration
+- [Back to index](#documentation)
+
+sicarii has a tiny but powerful list of configurations
 
 the configuration file at `./config/config.json` is an essential part of sicarii.
-you should tweak it to your own requirements in order to maximize performance and security.
+you MUST tweak it to your own requirements in order to maximize performance and security.
 
 ```js
 //defaults
@@ -48,9 +51,10 @@ you should tweak it to your own requirements in order to maximize performance an
     "auto_parse": true //enable auto cookie parse
   },
   "stream": {
+    "case_sensitive": true, // converts url pathnames to  lowercase if false
     "param_limit": 1000,
     "body_limit": 5000,
-    "methods": [ // allowed http  methods
+    "methods": [ // add all allowed http  methods
       "get",
       "post",
       "connect",
