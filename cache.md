@@ -1,4 +1,4 @@
-## cache
+# Cache
 
 sicarii has its own built in easily extendable and multi-thread compatible in-memory cache.
 
