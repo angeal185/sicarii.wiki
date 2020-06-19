@@ -1,4 +1,4 @@
-## router
+# Router
 
 #### methods
 
@@ -24,7 +24,7 @@ router.get('/test', function(stream, headers, flags){
   let query = stream.query; //json object
 
   // add header
-  stream.headers['Content-Type'] = 'application/json';
+  stream.addHeader('Content-Type', 'application/json');
 
   // add cookie
   stream.cookie('name', 'value',{
@@ -112,7 +112,7 @@ router.get('/', function(stream, headers, flags){
 
 router.get('/', function(stream, headers, flags){
 
-  stream.headers['key'] = 'val';
+  stream.addHeader('key', 'val');
 
   stream.doc('index.html', 'text/html; charset=utf-8');
 
