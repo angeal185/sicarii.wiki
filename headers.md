@@ -1,4 +1,4 @@
-## headers
+# Headers
 
 the headers object includes the following methods:
 
