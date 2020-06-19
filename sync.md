@@ -1,4 +1,5 @@
-## sync
+# Sync
+
 the sync object is is used to control and syncronize events between master/server
 
 * sync is optionally responsible for all tasks related to the cluster module
