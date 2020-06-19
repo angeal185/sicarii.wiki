@@ -1,4 +1,4 @@
-## ip blacklist
+# Ip blacklist
 
 sicarii has its own built in ip blacklist
 
