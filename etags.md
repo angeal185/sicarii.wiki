@@ -1,4 +1,5 @@
-## etags
+# Etags
+
 sicarii has its own built in configurable in Etag generator.
 
 it provides separate options for `render/document`  to `static` files and can also be manually overridden
@@ -35,7 +36,7 @@ Etags can be manually added using either an `app.etag` or `stram.etag` function 
 router.get('/etagdemo', function(stream, headers, flags){
 
   // manual app.etag
-  stream.headers['Etag'] = app.etag('sha3-512', 'test string', 'base64');
+  stream.addHeader('Etag', app.etag('sha3-512', 'test string', 'base64'));
 
   // manual stream.etag ~ will automatically add to stream.headers
   stream.etag('sha3-512', 'test string', 'base64');
@@ -58,7 +59,7 @@ router.get('/etagdemo', function(stream, headers, flags){
   stream.etag('sha3-512', 'test string', 'base64');
 
   // set Digest header using hash from Etag
-  stream.headers['Digest'] = 'sha-256=' + stream.headers['Etag'];
+  stream.addHeader('Digest', 'sha-256=' + stream.headers['Etag']);
 
 
   stream.respond(stream.headers)
