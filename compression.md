@@ -1,4 +1,4 @@
-## compression
+# Compression
 
 sicarii has built in support for gzip, brotli and deflate compression.
 
