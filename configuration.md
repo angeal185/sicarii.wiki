@@ -1,5 +1,4 @@
 # Configuration
-- [Back to index](#documentation)
 
 sicarii has a tiny but powerful list of configurations
 
