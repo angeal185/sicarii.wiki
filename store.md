@@ -166,3 +166,38 @@ app.store('read', function(err,res){
 });
 
 ```
+
+#### store extend
+
+the store object can be easily extended via the Cache object to add your own methods like so:
+
+```js
+
+if(cluster.isMaster) {
+
+  const { sync, Cache } = require('sicarii/master');
+
+
+  // Cache.store_[YOUR METHOD NAME]
+
+  // create function to reset store
+  Cache.prototype.store_reset = function(src, obj){
+    //src = 'store'
+    //obj = data
+    this[src] = [];
+    return { success: true, msg: 'store reset' }
+  }
+
+
+  // start app
+  sync.init().respawn().listen(/* optional callback*/);
+
+  // reset sessions
+  app.store('reset', function(err,res){
+    if(err){return console.error(err)}
+    console.log(res)
+    // { success: true, msg: 'store reset' }
+  })
+
+}
+```
