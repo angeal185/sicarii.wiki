@@ -1,4 +1,4 @@
-## configuration
+# Configuration
 
 the configuration file at `./config/config.json` is an essential part of sicarii.
 you should tweak it to your own requirements in order to maximize performance and security.
@@ -7,7 +7,7 @@ you should tweak it to your own requirements in order to maximize performance an
 //defaults
 
 {
-  "port": "8080", // server port
+  "port": 8080, // server port
   "origin": "https://localhost", // server origin
   "verbose": true, // show log to console
   "proxy": false, //  x-forwarded-for as ip address
@@ -18,6 +18,7 @@ you should tweak it to your own requirements in order to maximize performance an
     "respawn": true // auto-respawn dead workers
   },
   "session": {
+    "path": "/store/session/db.json", //read/write dir relative to cwd
     "maxage": 1000000, //maxage of sessions in ms
     "secret": "" //optional session secret
   },
@@ -88,11 +89,8 @@ you should tweak it to your own requirements in order to maximize performance an
     "cert": "/cert/localhost.cert", // key/cert/pfx/ca as string path to file
     "key": "/cert/localhost.key"
   },
-  "store": { // sicarri mem-cache
-    "cache": {
-      "enabled": false,
-      "maxage": 10000
-    }
+  "store": { // sicarri store
+    "path": "/store/store/db.json" // read/write path relative to cwd
   },
   "uploads": {
     "enabled": true,
