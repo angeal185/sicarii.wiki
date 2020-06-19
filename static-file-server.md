@@ -1,4 +1,4 @@
-## static file server
+# Static file server
 
 sicarii has its own built in static file server
 
