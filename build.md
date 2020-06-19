@@ -6,8 +6,6 @@ run the following line of code in any file inside your cwd to build sicarii.
 
 require('sicarii/build')();
 
-
-
 ```
 
 Upon first run and if no config file is found, sicarii will attempt to generate the following.
@@ -22,6 +20,9 @@ Upon first run and if no config file is found, sicarii will attempt to generate 
 * `./static/modules/main.mjs` ~ starter mjs file.
 * `./uploads` ~ default upload directory.
 * `./logs` ~ default logs directory.
+* `./store/cache` ~ default cache write dir.
+* `./store/session` ~ default session write dir.
+* `./store/store` ~ default store write dir.
 
 this action is sandboxed for security reasons. should you wish to, you can delete the associated build files:
 
