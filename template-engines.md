@@ -105,15 +105,51 @@ index.ejs
 
  ```
 
-#### extend
-sicarii template engines is easily extendable
+#### mustache
 
-* note ~ extra template engines are currently being added to sicarii
+* usage of mustache requires mustache to be pre installed
+* refer to mustache documentation for further details
 
-extra engines can be manually added the following way:
+```js
 
-* `sicarii/lib/adapters` contains templates that you can use as a base to adapt any template engine.
-* clone one of the template files and rename it
-* edit the cloned file to accept your template engine
-* add the template engine to `config.template_engine.engines` using the same cloned files name
-* duplicate `config.template_engine.default`, rename it, add your settings and enable it.
+router.get('/', function(stream, headers, flags){
+
+   // send default headers and render index.html with included partial
+  stream.status(300)render('index.html', {
+    partials: { // include mustache partials in external docs here
+      user: '/partial_user.html', // path to partial relative to render dir
+      years: '/partial_age.html' // path to partial relative to render dir
+    },
+    title: 'test title', // template vars
+    name: 'jack',
+    age: '999'
+  })
+
+
+});
+
+```
+
+index.html
+```html
+<html>
+  <head>
+    <title>{{title}}</title>
+  </head>
+  <body>
+    my name is {{#name}}{{> user}}{{/name}}<br>
+    i am {{#age}}{{> years}}{{/age}} years old
+  </body>
+</html>
+
+```
+
+partial_user.html
+```html
+<strong>{{name}}</strong>
+```
+
+partial_age.html
+```html
+<strong>{{age}}</strong>
+```
