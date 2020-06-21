@@ -68,8 +68,8 @@ sicarii currently supports the following engines:
 * write your templates in plain javascript
 * poorboy engine does not require any additional installation
 * poorboy can be extended to use html parsing modules
+* poorboy can be used to render pre-compiled templates from any other engine
 * poorboy is fast
-
 
 ```js
 
@@ -179,14 +179,58 @@ const includes = module.exports = {
 
 * usage of nunjucks requires nunjucks to be pre installed
 * do not set nunjucks to cache templates as this will be done by sicarii
+* `config.template_engine.nunjucks.filters` is a path to filters file relative to cwd
+* `config.template_engine.nunjucks.globals.vars` are added to all renders
 * refer to nunjucks documentation for further details
 
 ```js
 
 router.get('/', function(stream, headers, flags){
-
   // send default headers and render index.njk
-  stream.render('index.njk', {title: 'basic'})
+  stream.render('index.njk', {title: 'nunjucks'})
+});
+
+```
+
+index.njk
+```html
+<title>{{title}}</title>
+
+```
+
+custom filters can be added like so:
+
+```js
+/*
+"nunjucks": {
+  "enabled": true,
+  "filters": "/path/to/filters.js"
+}
+*/
+
+
+// filters.js
+module.exports = {
+  shorten: function(str, count) {
+    return str.slice(0, count || 1);
+  }
+}
+
+```
+
+
+#### liquidjs
+
+* usage of liquidjs requires liquidjs to be pre installed
+* do not set liquidjs to cache templates as this will be done by sicarii
+* refer to liquidjs documentation for further details
+
+```js
+
+router.get('/', function(stream, headers, flags){
+
+  // send default headers and render index.liquidjs
+  stream.render('index.liquid', {title: 'liquidjs'})
 
 });
 
@@ -195,6 +239,29 @@ router.get('/', function(stream, headers, flags){
 index.njk
 ```html
 <title>{{title}}</title>
+
+```
+
+#### squirrelly
+
+* usage of squirrelly requires nunjucks to be pre installed
+* do not set squirrelly to cache templates as this will be done by sicarii
+* refer to squirrelly documentation for further details
+
+```js
+
+router.get('/', function(stream, headers, flags){
+
+  // send default headers and render index.html
+  stream.render('index.html', {title: 'squirrelly'})
+
+});
+
+```
+
+index.html
+```html
+<title>{{it.title}}</title>
 
 ```
 
@@ -208,7 +275,7 @@ index.njk
 router.get('/', function(stream, headers, flags){
 
   // send default headers and render index.twig
-  stream.render('index.twig', {title: 'basic'})
+  stream.render('index.twig', {title: 'twig'})
 
 });
 
@@ -231,7 +298,7 @@ index.twig
 router.get('/', function(stream, headers, flags){
 
  // send default headers and render index.ejs
- stream.render('index.ejs', {title: 'basic'})
+ stream.render('index.ejs', {title: 'ejs'})
 
 });
 
@@ -242,6 +309,53 @@ index.ejs
 <title><%= title %></title>
 
 ```
+
+#### ect
+
+ * usage of ect requires ect to be pre installed
+ * do not set ect to cache templates as this will be done by sicarii
+ * refer to ect documentation for further details
+
+```js
+
+router.get('/', function(stream, headers, flags){
+
+ // send default headers and render index.ect
+ stream.render('index.ect', {title: 'ect'})
+
+});
+
+```
+
+index.ect
+```html
+<title><%= @title %></title>
+
+```
+
+#### eta
+
+ * usage of eta requires eta to be pre installed
+ * do not set eta to cache templates as this will be done by sicarii
+ * refer to eta documentation for further details
+
+```js
+
+router.get('/', function(stream, headers, flags){
+
+ // send default headers and render index.eta
+ stream.render('index.eta', {title: 'eta'})
+
+});
+
+```
+
+index.eta
+```html
+<title><%= it.title %></title>
+
+```
+
 
 #### pug
 
@@ -254,7 +368,7 @@ index.ejs
  router.get('/', function(stream, headers, flags){
 
     // send default headers and render index.pug
-   stream.render('index.pug', {title: 'basic'})
+   stream.render('index.pug', {title: 'pug'})
 
  });
 
@@ -322,6 +436,34 @@ partial_age.html
 sicarii template engines is easily extendable
 
 * note ~ extra template engines are currently being added to sicarii
+* template engines can be added or removed
+
+#### add engine
+extra engines can be added using `app.engine.add`:
+* `sicarii/lib/adapters` will contain your new engine template.
+* `config.template_engine` will automatically be updated with your settings
+
+
+```js
+
+/**
+ *  app.engine.add(title, obj, callback)
+ *  @param {string} title // template engine title in snake_case
+ *  @param {object} obj // data new engine
+ *  @param {function} callback function(err)
+ **/
+
+app.engine.add('test', {
+  "enabled": false, // must have enabled
+  "settings": {
+    "use_globals": false,
+    "globals":{}
+  }
+}, function(err){
+  if(err){return console.error(err)}
+})
+
+```
 
 extra engines can be manually added the following way:
 
@@ -359,3 +501,25 @@ module.exports = function(stream, file, src, url, data, cb){
 you are simply passing your template engines data through
 to `utils.render_sort` in an async way.
 
+
+#### delete engine
+extra engines can be deleted using `app.engine.del`:
+* `sicarii/lib/adapters` will have the adapter removed
+* `config.template_engine` will automatically remove the engine/s
+* this action should be called for production to minimize sicarii's size
+* this action cannot be undone.
+
+
+```js
+
+/**
+ *  app.engine.del(items, callback)
+ *  @param {array} items // template engine items to remove
+ *  @param {function} callback function(err)
+ **/
+
+app.engine.del(['pug','twig', 'nunjucks', 'ejs'], function(err){
+  if(err){return console.error(err)}
+})
+
+```
