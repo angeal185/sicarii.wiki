@@ -14,6 +14,11 @@ you MUST tweak it to your own requirements in order to maximize performance and 
   "verbose": true, // show log to console
   "proxy": false, //  x-forwarded-for as ip address
   "pre_cache": "/config/pre_cache", // path to pre_cache.json
+  "push_handler": { // automatic push handler
+    "enabled": true,
+    "accept": ["text/html"], // accept header document types to accept
+    "path": "/config/push" // push config file path
+  },
   "cluster": {
     "workers": 2 // worker count
   },
@@ -211,34 +216,86 @@ you MUST tweak it to your own requirements in order to maximize performance and 
       "log_path": true // add path to log
     }
   },
-  "template_engine": {
-    "engines": ["basic", "nunjucks", "pug"], //render template engines
-    "basic": { // default template engine
-      "enabled": true, //enable/disable template engine
+  "template_engine": { // template engine config
+    "engines": [
+      "basic", "poorboy", "nunjucks", "ejs", "pug",
+      "mustache", "twig", "squirrelly", "ect", "eta",
+      "liquidjs"
+    ],
+    "basic": {
+      "enabled": true,
+      "settings": {
+        "pretty": false,
+        "filters": {},
+        "cache": false
+      }
+    },
+    "squirrelly": {
+      "enabled": false,
       "settings": {}
+    },
+    "eta": {
+      "enabled": false,
+      "settings": {}
+    },
+    "liquidjs": {
+      "enabled": false,
+      "settings": {
+        "extname": ".liquid"
+      }
+    },
+    "ect": {
+      "enabled": false,
+      "settings": {
+        "cache": false,
+        "open": "<%",
+        "close": "%>"
+      }
+    },
+    "poorboy": {
+      "enabled": false,
+      "settings": {
+        "use_globals": false,
+        "globals": {}
+      }
     },
     "nunjucks": {
       "enabled": false,
+      "jinjacompat": true,
+      "filters": "",
+      "globals": {
+        "enabled": false,
+        "vars": {}
+      },
       "settings": {
         "autoescape": true,
-        "noCache": true, // do not use
+        "noCache": true,
         "throwOnUndefined": false,
         "trimBlocks": false,
-        "lstripBlocks": false
+        "lstripBlocks": false,
+        "tags": {}
       }
     },
     "ejs": {
-      "enabled": true,
-      "settings": {
-      }
+      "enabled": false,
+      "settings": {}
     },
     "pug": {
       "enabled": false,
       "settings": {
         "pretty": false,
         "filters": {},
-        "cache": false // do not use
+        "cache": false
       }
+    },
+    "mustache": {
+      "enabled": false,
+      "tags": ["{{", "}}"],
+      "settings": {}
+    },
+    "twig": {
+      "enabled": false,
+      "settings": {}
     }
   },
   "mimetypes": {
@@ -294,5 +351,7 @@ you MUST tweak it to your own requirements in order to maximize performance and 
     }
   }
 }
+
+```
 
 ```
