@@ -201,3 +201,34 @@ if(cluster.isMaster) {
 
 }
 ```
+
+#### server.push_handler()
+refer to push handler
+
+server.push_handler() will enable/disable automatic stream push of static files.
+* this method takes priority over `config.push_handler.enabled`
+
+```js
+const { app, cluster } = require('sicarii');
+
+const utils = require('sicarii/lib/utils');
+
+if(cluster.isMaster) {
+
+  const { sync, logs } = require('sicarii/master');
+
+  sync.init().respawn().listen();
+
+} else {
+
+  const { server, router, crypt } = require('sicarii/main');
+
+  router.get('/', function(stream, headers, flags){
+    stream.status(300).doc('index.html', 'text/html')
+  });
+
+  //enable push_handler manually
+  server.pre_cache().push_handler(true).listen(app.config.port);
+}
+
+```
