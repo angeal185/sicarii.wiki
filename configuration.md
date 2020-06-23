@@ -13,11 +13,12 @@ you MUST tweak it to your own requirements in order to maximize performance and 
   "origin": "https://localhost", // server origin
   "verbose": true, // show log to console
   "proxy": false, //  x-forwarded-for as ip address
+  "ip_config": "/config/ip_config", // path to ip_config.json
   "pre_cache": "/config/pre_cache", // path to pre_cache.json
   "push_handler": { // automatic push handler
     "enabled": true,
     "accept": ["text/html"], // accept header document types to accept
-    "path": "/config/push" // push config file path
+    "path": "/config/push" // path to push config file
   },
   "cluster": {
     "workers": 2 // worker count
@@ -53,7 +54,11 @@ you MUST tweak it to your own requirements in order to maximize performance and 
   },
   "cookie_parser": {
     "enabled": true, //enable cookie parser
-    "auto_parse": true //enable auto cookie parse
+    "auto_parse": true, //enable auto cookie parse
+    "sig": {
+      "hmac": "secret", // cookie sign hmac
+      "prefix": "sig" // cookie sig prefix
+    }
   },
   "stream": {
     "case_sensitive": true, // converts url pathnames to  lowercase if false
@@ -351,7 +356,5 @@ you MUST tweak it to your own requirements in order to maximize performance and 
     }
   }
 }
-
-```
 
 ```
