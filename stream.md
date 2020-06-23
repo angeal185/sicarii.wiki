@@ -67,7 +67,7 @@ refer to template engines.
 
 ```
 
-#### stream.pushStatic()
+#### stream.pushStatic(path, ctype)
 
 stream pushStatic will push a file or files from the static folder before requested.
 
@@ -646,6 +646,11 @@ refer to cookie parser
 stream.cookie(name,val,obj) will enable you to easily add cookies to the `stream.response`
 * this method automatically adds the created cookie to `stream.headers`
 * this method can be enabled/disabled at `config.cookie_parser.enabled`
+* this method can create a separate signed cookie for tamper detection
+* `config.cookie_parser.sig.secret` is used to hmac the cookie
+* `config.cookie_parser.sig.suffix` is the signed cookies suffix
+* a signed cookie will be will use digest/encode settings from `config.crypt.hmac`
+
 
 ```js
 
@@ -667,7 +672,8 @@ router.get('/', function(stream, headers, flags){
     HttpOnly: true,
     SameSite: 'Lax',
     Secure: true,
-    Priority: 'High'
+    Priority: 'High',
+    Signed: true // creates a separate suffixed signed cookie for validation
   })
 
   stream.respond(stream.headers);
