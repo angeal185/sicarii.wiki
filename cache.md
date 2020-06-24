@@ -198,7 +198,7 @@ let cache_obj = {
 let head = {
   'url': app.config.cache.url, //dest url
   ':method': 'POST', // fetch method
-  ':path': '/' // fetch path
+  ':path': '/', // fetch path
   'Content-Type': 'application/json',
   'X-Auth-Token': 'secret',
   'body':  JSON.stringify(cache_obj)// fetch body for accepted methods
@@ -214,6 +214,7 @@ app.fetch(head, function(err,res){
 #### cache http2 client request
 
 ```js
+
 /* server example */
 
 const http2 = require('http2');
