@@ -44,20 +44,20 @@ the push configuration file can be configured like so:
 
 router.get('/single_push', function(stream, headers, flags){
   // will automatically push a static file and send headers/doc
-  
+
   stream.status(300).doc('index.html', 'text/html')
 });
 
 router.get('/multi_push', function(stream, headers, flags){
   // will automatically push multiple static files and send headers/doc
-  
+
   stream.status(300).doc('index.html', 'text/html')
 });
 
 router.get('/manual_push', function(stream, headers, flags){
   // will not automatically push multiple static files
 
-  
+
   stream // manually push multiple static files and send headers/doc
   .pushStatic([{
     path: '/css/main.css', // file path
