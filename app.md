@@ -559,3 +559,26 @@ app.engine.del(['pug','twig', 'nunjucks', 'ejs'], function(err){
 })
 
 ```
+
+#### app.qs()
+
+app.qs will return a serialized query string from valid json object
+
+```js
+ 
+/**
+ *  app.qs(items, sep, eq)
+ *  @param {object} items // query string object
+ *  @param {string} sep // query string separetor ~ defalts to &
+ *  @param {string} eq // query string equals ~ defalts to =
+ **/
+
+ var data = {
+   test: '%^&*$#hsdacsddf',
+   test2: 2345
+ }
+
+ console.log(app.qs(data))
+ // test=%25%5E%26*%24%23hsdacsddf&test2=2345
+
+```
