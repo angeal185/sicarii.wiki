@@ -1,4 +1,4 @@
-# SICARII WIKI
+![](https://ibb.co/vZNN25H)
 
 #### Index
 
