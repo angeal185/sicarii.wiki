@@ -14,6 +14,7 @@ Below is a 30 second minimal `rest-api`/`static server` example.
 
 ```js
 const { app, cluster } = require('sicarii');
+// app is always called first
 
 if (cluster.isMaster) {
 
@@ -33,7 +34,7 @@ if (cluster.isMaster) {
   // * automatically handle cache requests
   // * automatically handle log requests
 
-  sync.init().respawn().listen(/* optional callback*/);
+  sync.init().respawn().listen();
 
 } else {
 
@@ -172,14 +173,14 @@ const { app, cluster } = require('sicarii');
 
 if(cluster.isMaster) {
 
-  const { sync, logs } = require('sicarii/master');
+  const { sync } = require('sicarii/master');
 
   sync.init().respawn().listen();
 
 
 } else {
 
-  const { server, router, crypt } = require('sicarii/main');
+  const { server, router } = require('sicarii/main');
 
   router.get('/', function(stream, headers, flags){
 
@@ -211,17 +212,15 @@ server.push_handler() will enable/disable automatic stream push of static files.
 ```js
 const { app, cluster } = require('sicarii');
 
-const utils = require('sicarii/lib/utils');
-
 if(cluster.isMaster) {
 
-  const { sync, logs } = require('sicarii/master');
+  const { sync } = require('sicarii/master');
 
   sync.init().respawn().listen();
 
 } else {
 
-  const { server, router, crypt } = require('sicarii/main');
+  const { server, router } = require('sicarii/main');
 
   router.get('/', function(stream, headers, flags){
     stream.status(300).doc('index.html', 'text/html')
