@@ -12,6 +12,7 @@
 - [configuration](https://github.com/angeal185/sicarii/wiki/configuration)
 - [stream](https://github.com/angeal185/sicarii/wiki/stream)
 - [headers](https://github.com/angeal185/sicarii/wiki/headers)
+- [push handler](https://github.com/angeal185/sicarii/wiki/push-handler)
 - [app](https://github.com/angeal185/sicarii/wiki/app)
 - [body parser](https://github.com/angeal185/sicarii/wiki/body-parser)
 - [etags](https://github.com/angeal185/sicarii/wiki/etags)
