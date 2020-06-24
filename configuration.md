@@ -22,6 +22,9 @@ you MUST tweak it to your own requirements in order to maximize performance and 
   },
   "cluster": {
     "workers": 2 // worker count
+    "settings": { //worker settings
+      "serialization": "json"
+    }
   },
   "sync": {
     "respawn": true // auto-respawn dead workers
@@ -61,10 +64,11 @@ you MUST tweak it to your own requirements in order to maximize performance and 
     }
   },
   "stream": {
+    "path_limit": 100, // stream path size limit ~ false to disable check
     "case_sensitive": true, // converts url pathnames to  lowercase if false
-    "param_limit": 1000,
-    "body_limit": 5000,
-    "methods": [ // add all allowed http  methods
+    "param_limit": 1000, // stream url search size limit ~ false to disable check
+    "body_limit": 5000, // stream body size limit ~ false to disable check
+    "methods": [ // add all allowed http  methods ~ remove if unused
       "get",
       "post",
       "connect",
@@ -75,7 +79,7 @@ you MUST tweak it to your own requirements in order to maximize performance and 
     "querystring": true, // enable stream.qs
     "method_body": ["post", "delete", "patch", "put"], // methods return body
     "method_query": ["get","connect", "head", "options", "trace"],// methods return query params
-    "content_types": [ // accepted body content-types
+    "content_types": [ // accepted body content-types ~ remove if unused
       "application/json",
       "text/plain",
       "multipart/form-data",
