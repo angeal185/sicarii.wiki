@@ -217,7 +217,7 @@ app.cookie_encode can be used to manually create cookies
 ```js
 
 /**
- *  app.cookie(key, val, settings)
+ *  app.cookie_encode(key, val, settings)
  *  @param {string} key // cookie name
  *  @param {string} val // cookie value
  *  @param {object} settings // cookie settings
@@ -237,10 +237,50 @@ router.get('/', function(stream, headers, flags){
     Priority: 'High'
   })
   // add cookie to headers
-  stream.addHeader('Set-Cookie', new_cookie);
+  stream.addHeader('Set-Cookie', [new_cookie]);
 
   // send headers & send json response
   stream.json({msg: 'cookie created'});
+
+})
+```
+
+#### app.cookie_sign()
+
+refer to `cookie_parser` for a more detailed explanation.
+
+app.cookie_sign can be used to manually create signed cookies
+
+```js
+
+/**
+ *  app.cookie_sign(key, val, settings)
+ *  @param {string} key // cookie name
+ *  @param {string} val // cookie to sign value
+ *  @param {object} settings // cookie settings
+ **/
+
+router.get('/', function(stream, headers, flags){
+
+  // manual create cookie and add to outbouheaders
+  let cookie_specs = {
+    Domain: 'localhost',
+    Path: '/',
+    Expires: Date.now(),
+    MaxAge: 9999,
+    HttpOnly: true,
+    SameSite: 'Lax',
+    Secure: true,
+    Priority: 'High'
+  }
+  let new_cookie = app.cookie_encode('name', 'value', cookie_specs),
+  // manual create cookie sig and add to outbouheaders
+  signed_cookie = app.cookie_sign('name', 'value', cookie_specs);
+  // only required for manual add
+  stream.addHeader('Set-Cookie',  [new_cookie, signed_cookie]);
+
+  // send headers & send json response
+  stream.json({msg: 'cookies created'});
 
 })
 ```
@@ -266,6 +306,31 @@ router.get('/', function(stream, headers, flags){
 
 });
 
+```
+
+#### app.cookie_verify()
+
+app.cookie_verify can be used to verify signed cookies
+
+* app.cookie_verify is for signed cookies only
+* app.cookie_verify will return true if the cookie is valid
+
+```js
+
+/**
+ *  app.cookie_verify(name, obj)
+ *  @param {string} name // cookie name to verify
+ *  @param {object} settings // cookies object
+ **/
+
+router.get('/', function(stream, headers, flags){
+  // verify cookie with name=name
+  console.log(
+    app.cookie_verify('name', headers.get('cookie'))
+  )
+  // true/false
+
+})
 ```
 
 #### app.blacklist()
