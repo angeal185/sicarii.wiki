@@ -1,6 +1,6 @@
 # Sync
 
-the sync object is is used to control and syncronize events between master/server
+the sync object is is used to control and synchronize events between master/server
 
 * sync is optionally responsible for all tasks related to the cluster module
 * sync will automatically handle spawning of new worker threads
@@ -15,6 +15,12 @@ the sync object is is used to control and syncronize events between master/serve
 
 
 ```js
+
+/**
+ *  sync.listen(settings)
+ *  @param {object} settings // optional worker settings overrides to config.cluster.settings
+ **/
+
 if (cluster.isMaster) {
   const { sync } = require('sicarii/master');
 
@@ -41,6 +47,11 @@ if (cluster.isMaster) {
 #### sync.listen()
 
 ```js
+/**
+ *  sync.listen(callback)
+ *  @param {function} callback // optional callback
+ **/
+
 if (cluster.isMaster) {
   const { sync } = require('sicarii/master');
 
@@ -49,5 +60,42 @@ if (cluster.isMaster) {
 
   // or
   sync.init().respawn().listen()
+}
+```
+
+#### sync.kill()
+
+```js
+/**
+ *  sync.kill(id)
+ *  @param {number} id // id of the worker to kill
+ **/
+
+if (cluster.isMaster) {
+  const { sync } = require('sicarii/master');
+
+  sync.init().respawn().listen()
+
+  // kill worker with id 1 then worker with id 2
+  // with sync.respawn() active these workers will be respawned
+  setTimeout(function(){
+    sync.kill(1).kill(2)
+  },5000)
+}
+```
+
+#### sync.kill_all()
+
+```js
+if (cluster.isMaster) {
+  const { sync } = require('sicarii/master');
+
+  sync.init().respawn().listen()
+
+  // kill all workers
+  // with sync.respawn() active these workers will be respawned
+  setTimeout(function(){
+    sync.kill_all(1)
+  },5000)
 }
 ```
