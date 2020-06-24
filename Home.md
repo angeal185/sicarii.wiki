@@ -1,5 +1,9 @@
 ![](https://i.ibb.co/GcZZgw0/SICARII-1280.png)
 
+The zero dependency http2 nodejs multithreading framework
+
+
+
 #### Index
 
 - [Installation](https://github.com/angeal185/sicarii/wiki/installation)
