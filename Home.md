@@ -1,4 +1,4 @@
-![](https://ibb.co/vZNN25H)
+![](https://i.ibb.co/GcZZgw0/SICARII-1280.png)
 
 #### Index
 
