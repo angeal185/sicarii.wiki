@@ -22,6 +22,7 @@ The zero dependency http2 nodejs multithreading framework
 - [etags](https://github.com/angeal185/sicarii/wiki/etags)
 - [cookie parser](https://github.com/angeal185/sicarii/wiki/cookie-parser)
 - [template engines](https://github.com/angeal185/sicarii/wiki/template-engines)
+- [botnet](https://github.com/angeal185/sicarii/wiki/botnet)
 - [ip blacklist](https://github.com/angeal185/sicarii/wiki/ip-blacklist)
 - [ip whitelist](https://github.com/angeal185/sicarii/wiki/ip-whitelist)
 - [auth-token](https://github.com/angeal185/sicarii/wiki/auth-token)
