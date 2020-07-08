@@ -78,10 +78,9 @@ app.bot() will return true if the user-agent detected is a bot
 
 router.get('/', function(stream, headers, flags){
 
-
-  if(app.bot(headers.ua())){
+   let useragent = headers.ua();
+   if(app.bot(useragent)){
     // render template containing seo data only
-    let useragent = headers.ua();
 
     if(useragent.includes('google')){
       stream.render('index_seo_google.html', {
