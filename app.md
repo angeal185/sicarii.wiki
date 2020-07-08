@@ -66,6 +66,58 @@ console.log(app.uuid())
 
 ```
 
+#### app.bot()
+
+app.bot() will return true if the user-agent detected is a bot
+
+* `config.bot.items` should contain an array of bots to check for
+* this feature could be used to perform targeted seo optimization
+* refer to `headers.bot()`
+
+```js
+
+router.get('/', function(stream, headers, flags){
+
+
+  if(app.bot(headers.ua())){
+    // render template containing seo data only
+    let useragent = headers.ua();
+
+    if(useragent.includes('google')){
+      stream.render('index_seo_google.html', {
+        data: {
+          some: 'google data',
+          specifically: 'relating',
+          to: 'google seo'
+        }
+      })
+    } else if(useragent.includes('facebook')) {
+      stream.render('index_seo_facebook.html', {
+        data: {
+          some: 'facebook data',
+          specifically: 'relating',
+          to: 'facebook seo'
+        }
+      })
+    } else {
+      stream.render('index_seo_default.html', {
+        data: {
+          some: 'default data',
+          specifically: 'relating',
+          to: 'default seo'
+        }
+      })
+    }
+  } else {
+    // render normal template not polluted with seo
+    stream.render('index.html', {title: 'basic'})
+  }
+
+
+})
+
+```
+
 #### app.fetch()
 the app.fetch method will perform a secure http2 client request to any local or external address.
 
