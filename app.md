@@ -633,3 +633,24 @@ app.qs will return a serialized query string from valid json object
  // test=%25%5E%26*%24%23hsdacsddf&test2=2345
 
 ```
+
+#### app.path()
+
+app.path returns a json object containing the parsed path data
+
+```js
+
+/**
+ *  app.path(path)
+ *  @param {string} path // path string
+ **/
+
+ let somepath = app.path('sicarii/lib/utils.js');
+
+ console.log(somepath)
+ // {root: '',dir: 'sicarii/lib',base: 'utils.js',ext: '.js', name: 'utils'}
+
+ console.log(somepath.base)
+ // utils.js
+
+```
