@@ -446,8 +446,8 @@ verify data integrity
 Elliptic Curve Diffie-Hellman (ECDH) key exchange
 
 * `config.crypt.ecdh` contains the ecdh defaults
-* `config.crypt.ecdsa.curve` is the ecdh curve used
-* `config.crypt.ecdsa.encode` is the encoding used for input and output
+* `config.crypt.ecdh.curve` is the ecdh curve used
+* `config.crypt.ecdh.encode` is the encoding used for input and output
 
 
 #### crypt.ecdh.create()
