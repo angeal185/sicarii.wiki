@@ -7,8 +7,8 @@ The zero dependency http2 nodejs multithreading framework
 #### Index
 
 - [Installation](https://github.com/angeal185/sicarii/wiki/installation)
-- [About](https://github.com/angeal185/sicarii/wiki/about)
-- [Initialization](https://github.com/angeal185/sicarii/wiki/initialization)
+- [about](https://github.com/angeal185/sicarii/wiki/about)
+- [initialization](https://github.com/angeal185/sicarii/wiki/initialization)
 - [build](https://github.com/angeal185/sicarii/wiki/build)
 - [server](https://github.com/angeal185/sicarii/wiki/server)
 - [sync](https://github.com/angeal185/sicarii/wiki/sync)
