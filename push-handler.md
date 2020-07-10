@@ -1,4 +1,4 @@
-# push handler
+# Push handler
 
 the push handler will enable/disable automatic stream push of static files.
 
