@@ -1,4 +1,4 @@
-## build
+# Build
 
 run the following line of code in any file inside your cwd to build sicarii.
 
