@@ -1,5 +1,4 @@
 # Crypt
-- [Back to index](#documentation)
 
 sicarii has its own built in crypto utilities
 
