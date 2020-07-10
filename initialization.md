@@ -1,4 +1,4 @@
-## Initialization
+# Initialization
 
 As sicarii is built for http2, SSL certificates are required.
 The default path for the ssl certificates is as follows:
