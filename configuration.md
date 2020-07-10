@@ -357,6 +357,47 @@ you MUST tweak it to your own requirements in order to maximize performance and 
         "encode": "hex", // encrypt/decrypt/keygen encoding
         "mode": "gcm" // encrypt/decrypt mode
       }
+    },
+    "ecdsa": {
+      "curve": "secp521r1", // ecdsa curve
+      "encode": "hex", // ecdsa encoding
+      "hash": "sha3-512", // ecdsa hash used
+      "privateKey": {  // accepts all nodejs ec privateKey settings
+        "type": "sec1",
+        "format": "der"
+      },
+      "publicKey": { // accepts all nodejs ec publicKey settings
+        "type": "spki",
+        "format": "der"
+      }
+    },
+    "ecdh": { // ecdh key exchange
+      "curve": "secp521r1",  // ecdh curve
+      "encode": "hex"  // ecdh encoding
+    },
+    "rsa": { // rsa encryption
+      "length": 4096, // rsa modulusLength
+      "publicExponent": 65537,
+      "encode": "hex",
+      "oaepHash": "sha512", // rsa oeap hash used
+      "publicKey": { // accepts all nodejs rsa publicKey settings
+        "type": "pkcs1",
+        "format": "pem"
+      },
+      "privateKey": { // accepts all nodejs rsa privateKey settings
+        "type": "pkcs8",
+        "format": "pem"
+      }
+    }
+  },
+  "bot": {
+    "detect": {
+      "items": ["Googlebot"] // manual detect bots via user-agent sub-string
+    },
+    "block": {  // automatically block bots via user-agent sub-string
+      "enabled": false,
+      "msg": "Unauthorized", // bot block msg
+      "items": [] // blocked bots array
     }
   }
 }
