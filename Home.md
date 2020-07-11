@@ -3,6 +3,11 @@
 The zero dependency http2 nodejs multithreading framework
 
 
+# Dev WIKI
+
+* The wiki includes all of the latest dev ideas/updates which are subject to change without notice
+* At the time of each new release, the contents of the dev wiki at that time will become the website API  
+
 
 #### Index
 
@@ -35,4 +40,3 @@ The zero dependency http2 nodejs multithreading framework
 - [logs](https://github.com/angeal185/sicarii/wiki/logs)
 - [crypt](https://github.com/angeal185/sicarii/wiki/crypt)
 
-* the wiki includes all of the latest dev updates
