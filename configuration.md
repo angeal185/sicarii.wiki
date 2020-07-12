@@ -8,6 +8,9 @@ you MUST tweak it to your own requirements in order to maximize performance and 
 ```js
 //defaults
 
+```js
+//defaults
+
 {
   "port": 8080, // server port
   "origin": "https://localhost", // server origin
@@ -388,6 +391,12 @@ you MUST tweak it to your own requirements in order to maximize performance and 
         "type": "pkcs8",
         "format": "pem"
       }
+    },
+    "otp": { // contains the one time pad defaults
+      "rounds": 1, // otp encrypt/decrypt rounds count
+      "iterations": 10000, // iteration count for generating a secure pad
+      "digest": "sha512", // digest used for generating a secure pad
+      "encode": "hex" // encoding used for otp
     }
   },
   "bot": {
