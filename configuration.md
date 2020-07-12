@@ -8,9 +8,6 @@ you MUST tweak it to your own requirements in order to maximize performance and 
 ```js
 //defaults
 
-```js
-//defaults
-
 {
   "port": 8080, // server port
   "origin": "https://localhost", // server origin
