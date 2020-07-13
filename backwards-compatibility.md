@@ -19,8 +19,8 @@ sicarii does however support Backwards compatibility, should you have any need f
 const { app, cluster } = require('sicarii');
 
 if(cluster.isMaster) {
+
   const { sync } = require('sicarii/master');
-  //access to server object and cache prototype
 
   sync.init().respawn().listen();
 
