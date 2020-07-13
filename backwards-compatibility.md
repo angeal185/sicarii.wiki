@@ -9,7 +9,9 @@ sicarii does however support Backwards compatibility, should you have any need f
   ever be required by sicarii.
 * the server `stream` event will always ignore all non http2 requests.
 * the `request` event will enable you to accept http1 requests using the nodejs http compatibility layer.  
-* sicarii `stream` methods are not supported when using the http2 compatibility layer
+* sicarii `stream` methods are not supported when using the http2 compatibility layer.
+* the `request` event is limited to methods in the nodejs http compatibility api but can be manually
+  extended to mimic most of the `stream` events.  
 
 ```js
 
@@ -31,9 +33,8 @@ if(cluster.isMaster) {
       // do something
       console.log('i am a http1 connection!')
 
-      res.setHeader('X-Foo', 'bar');
-      res.writeHead(200, { 'Content-Type': 'text/plain' });
-      res.end('ok');
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(app.js({test: 'ok'});
 
     }
   })
@@ -41,7 +42,7 @@ if(cluster.isMaster) {
   router.get('/', function(stream, headers, flags){
 
     console.log('i am a http2 connection!')
-    stream.status(300).render('index.html', {
+    stream.status(200).render('index.html', {
       title: 'http2 connection'
     })
 
