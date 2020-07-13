@@ -8,7 +8,7 @@ sicarii does however support Backwards compatibility, should you have any need f
 * the server `stream` event is reserved for http2, but the server `request` event is not and will not
   ever be required by sicarii.
 * the server `stream` event will always ignore all non http2 requests.
-* the `request` event will enable you to use accept http1 requests using the nodejs http compatibility layer.  
+* the `request` event will enable you to accept http1 requests using the nodejs http compatibility layer.  
 * sicarii `stream` methods are not supported when using the http2 compatibility layer
 
 ```js
