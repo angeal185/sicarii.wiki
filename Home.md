@@ -39,4 +39,5 @@ The zero dependency http2 nodejs multithreading framework
 - [MIME types](https://github.com/angeal185/sicarii/wiki/mime-types)
 - [logs](https://github.com/angeal185/sicarii/wiki/logs)
 - [crypt](https://github.com/angeal185/sicarii/wiki/crypt)
+- [backwards-compatibility](https://github.com/angeal185/sicarii/wiki/backwards-compatibility)
 
